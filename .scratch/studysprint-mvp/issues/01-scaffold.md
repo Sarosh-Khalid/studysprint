@@ -1,25 +1,15 @@
-# 01 — Project scaffold
+# 01: Project scaffold
 
-Status: ready-for-agent
-Blocked by: —
+**What to build:** A runnable Next.js app (App Router, TypeScript, Tailwind, ESLint) in the repo root, with Vitest wired to `npm test`. Visiting `/` shows a plain "StudySprint" heading. This is the prefactor every later slice builds on.
 
-## What
+**Blocked by:** None (can start immediately)
 
-Set up the Next.js app in the repo root so `npm run dev | test | lint | build` all work.
+**Status:** ready-for-agent
 
-## Tasks
-
-- Scaffold Next.js (App Router, TypeScript, Tailwind, ESLint, `src/` dir) into the
-  existing repo without overwriting `CLAUDE.md`, `.gitignore`, `docs/`, `.scratch/`.
-- Add Vitest with an `npm test` script (`vitest run`).
-- Add one trivial passing test to prove the runner works (delete it in ticket 03).
-- Replace the default home page with a plain "StudySprint" heading.
-
-## Packages (ask before installing)
-
-`next`, `react`, `react-dom`, `tailwindcss` (via create-next-app), `vitest`.
-
-## Acceptance criteria
+Notes:
+- Scaffold into the existing repo without overwriting `CLAUDE.md`, `.gitignore`, `docs/`, `.scratch/`.
+- Packages (ask before installing): `next`, `react`, `react-dom`, `tailwindcss` (via create-next-app), `vitest`.
+- One trivial passing test proves the runner works; ticket 02 replaces it with real tests.
 
 - [ ] `npm run dev` serves "StudySprint" at `/`.
 - [ ] `npm test`, `npm run lint`, `npm run build` all pass.

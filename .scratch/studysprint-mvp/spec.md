@@ -86,10 +86,10 @@ import/export, AI.
 
 ## Tickets
 
-1. `01-scaffold.md` — Next.js + Tailwind + Vitest project setup
-2. `02-database.md` — Supabase schema + server-only client
-3. `03-domain-logic.md` — Leitner, sort, validation (TDD)
-4. `04-decks.md` — Home page: list / create / delete decks
-5. `05-cards.md` — Deck page: list / add / delete cards
-6. `06-study-mode.md` — Study session + summary
-7. `07-deploy.md` — Vercel deploy + README
+Vertical slices; each delivers a working, demoable path through schema → server → UI → tests.
+
+1. `01-scaffold.md` — Next.js + Tailwind + Vitest project setup (blocked by: none)
+2. `02-decks.md` — Decks table, server-only client, `validateDeckName`, home page (blocked by: 01)
+3. `03-cards.md` — Cards table, `validateCard`, deck page (blocked by: 02)
+4. `04-study-mode.md` — `nextBox`, `sortForStudy`, study session + summary (blocked by: 03)
+5. `05-deploy.md` — Vercel deploy + README, ready-for-human (blocked by: 02)
