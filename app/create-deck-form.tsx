@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { createDeck, type CreateDeckState } from "./actions";
+import { createDeck, type FormState } from "./actions";
 
-const initialState: CreateDeckState = { error: null };
+const initialState: FormState = { error: null };
 
 export function CreateDeckForm() {
   const [state, formAction, pending] = useActionState(createDeck, initialState);
