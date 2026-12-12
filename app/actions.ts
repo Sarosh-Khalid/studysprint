@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { nextBox } from "@/lib/leitner";
 import { getSupabase } from "@/lib/supabase";
 import { isUuid, validateCard, validateDeckName } from "@/lib/validation";
 
@@ -72,4 +73,47 @@ export async function deleteCard(id: string): Promise<void> {
     throw new Error("Could not delete the card.");
   }
   for (const { deck_id } of data) revalidatePath(`/decks/${deck_id}`);
+}
+
+const ANSWER_ERROR = "Could not save your answer. Please try again.";
+
+/** Result of grading a card; the error is safe to show to the user. */
+export type AnswerResult = { error: string | null };
+
+/**
+ * Saves a study answer: moves the card to its next Leitner box and stamps
+ * last_reviewed_at. The box is computed here, never taken from the client.
+ */
+export async function recordAnswer(
+  cardId: string,
+  correct: boolean,
+): Promise<AnswerResult> {
+  if (!isUuid(cardId) || typeof correct !== "boolean") {
+    return { error: ANSWER_ERROR };
+  }
+  const supabase = getSupabase();
+  const { data: card, error: readError } = await supabase
+    .from("cards")
+    .select("box, deck_id")
+    .eq("id", cardId)
+    .maybeSingle();
+  if (readError || !card) {
+    if (readError) console.error("recordAnswer read failed:", readError.message);
+    return { error: ANSWER_ERROR };
+  }
+
+  const { error } = await supabase
+    .from("cards")
+    .update({
+      box: nextBox(card.box, correct),
+      last_reviewed_at: new Date().toISOString(),
+    })
+    .eq("id", cardId);
+  if (error) {
+    console.error("recordAnswer update failed:", error.message);
+    return { error: ANSWER_ERROR };
+  }
+
+  revalidatePath(`/decks/${card.deck_id}`);
+  return { error: null };
 }
